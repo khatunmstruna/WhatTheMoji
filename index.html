@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatTheEmoji - 🤷 WhatTheMoji 🧐</title>
+    <!-- Add Howler.js for Audio -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+    <!-- Phosphor Icons for basic icons (search, copy, etc) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌈</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff3366">
+</head>
+
+<body>
+    <!-- Floating Canvas Background -->
+    <canvas id="emoji-canvas"></canvas>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+<div class="logo">
+                <h1>🤷 WhatTheMoji 🧐</h1>
+            </div>
+
+            <div class="header-controls">
+                <div class="search-container">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="🔍 Find by emoji character...">
+                    <button id="clear-search" class="hidden"><i class="ph ph-x"></i></button>
+                </div>
+                <div id="total-count" style="display: none;"></div>
+
+                <!-- Theme Selector -->
+                <div class="theme-selector-container header-themes">
+                    <div class="theme-swatches" id="theme-swatches">
+                        <button class="theme-swatch active" data-theme="white" title="White"
+                            style="background: #ffffff; border: 1px solid #ccc;"></button>
+                        <button class="theme-swatch" data-theme="black" title="Black"
+                            style="background: #050505;"></button>
+                        <button class="theme-swatch" data-theme="red" title="Red" style="background: #7f1d1d;"></button>
+                        <button class="theme-swatch" data-theme="green" title="Green"
+                            style="background: #14532d;"></button>
+                        <button class="theme-swatch" data-theme="pink" title="Pink"
+                            style="background: #831843;"></button>
+                        <button class="theme-swatch" data-theme="yellow" title="Yellow"
+                            style="background: #854d0e;"></button>
+                        <button class="theme-swatch" data-theme="blue" title="Blue"
+                            style="background: #1e3a8a;"></button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Sidebar for Categories -->
+            <aside class="sidebar">
+                <div class="category-dropdown-container">
+                    <label for="category-select" class="dropdown-label">Category</label>
+                    <select id="category-select" class="category-dropdown">
+                        <option value="All">All Emojis</option>
+                        <option value="Emotions">😊 Emotions</option>
+                        <option value="Food">🍎 Food</option>
+                        <option value="Animals">🐱 Animals</option>
+                        <option value="Symbols">🔤 Symbols</option>
+                        <option value="Objects">🎈 Objects</option>
+                        <option value="Travel">🚗 Travel</option>
+                        <option value="Activities">⚽ Activities</option>
+                        <option value="Background">🌌 Floating Emojis</option>
+                    </select>
+                </div>
+            </aside>
+
+            <!-- Main Content (Masonry Grid) -->
+            <main>
+                <div class="emoji-scroll-box">
+                    <div class="loading-state" id="loading-state">
+                        <div class="spinner">🍩</div>
+                        Loading Emojis...
+                    </div>
+                    <div class="emoji-grid" id="emoji-grid">
+                        <!-- Emoji cards will be injected here -->
+                    </div>
+                    <div id="load-more-trigger" class="load-more-trigger"></div>
+                </div>
+                
+                <!-- Footer text below scrollable container -->
+                <div class="scroll-container-footer">
+                    <p>🌈 WhatTheMoji • Khatun Mst Runa Applied Linguistics and Text Analytics HSE Nizhny Novgorod.</p>
+                </div>
+            </main>
+
+            <!-- Emoji Detail Modal -->
+            <div class="modal-overlay" id="emoji-modal">
+                <div class="modal-content glass-card">
+                    <button class="close-btn" id="close-modal"><i class="ph ph-x"></i></button>
+                    <div class="modal-header">
+                        <div class="hero-emoji" id="modal-hero-emoji">😂</div>
+                        <div class="modal-title-area">
+                            <h2 id="modal-name">Face with Tears of Joy</h2>
+                            <span class="category-badge" id="modal-category">Emotions</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="info-section">
+                            <h3>📖 Explanation</h3>
+                            <p id="modal-explanation">A yellow face with a big grin, uplifted eyebrows, and smiling
+                                eyes, each shedding a tear from laughing so hard.</p>
+                        </div>
+
+                        <div class="info-section">
+                            <h3>💡 Usage</h3>
+                            <p id="modal-usage">Used to show that something is funny or pleasing.</p>
+                        </div>
+
+                        <div class="info-section">
+                            <h3>📝 Example</h3>
+                            <p id="modal-example">Typical message example here.</p>
+                        </div>
+
+                        <div class="info-section">
+                            <h3>🔗 Related</h3>
+                            <div class="related-emojis" id="modal-related">
+                                <!-- Related emojis injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="copy-btn copy-hero-btn" id="copy-btn">
+                            <i class="ph ph-copy"></i> ✨ Copy Emoji
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast Notification -->
+            <div class="toast" id="toast">
+                Copied! ✨
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script src="emojis.js"></script>
+        <script src="background.js"></script>
+        <script src="app.js"></script>
+</body>
+
+</html>
+

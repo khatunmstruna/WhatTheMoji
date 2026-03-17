@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emoji Test</title>
+</head>
+<body>
+    <h1>Emoji Data Test</h1>
+    <pre id="output">Loading...</pre>
+    <script>
+        window.onerror = function(msg, url, line) {
+            document.getElementById('output').textContent = 'Error: ' + msg + '\nLine: ' + line;
+            return true;
+        };
+    </script>
+    <script src="emojis.js" onerror="document.getElementById('output').textContent = 'Failed to load emojis.js!'"></script>
+    <script>
+        if (typeof EMOJI_DATA !== 'undefined') {
+            document.getElementById('output').textContent = 'Loaded ' + EMOJI_DATA.length + ' emojis\nFirst: ' + JSON.stringify(EMOJI_DATA[0]);
+        } else {
+            document.getElementById('output').textContent = 'EMOJI_DATA is NOT defined after loading!';
+        }
+    </script>
+</body>
+</html>
+
